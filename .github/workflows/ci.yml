@@ -13,14 +13,14 @@ on:
 
 jobs:
   test-or-release:
-    runs-on: macos-13
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: ludeeus/action-shellcheck@master
-    - uses: prantlf/publish-release-action@v1
+    - uses: prantlf/publish-release-action@v2
       if: ${{ github.ref_name == 'master' }}
       with:
         no-archives: true
-        bump-files: install.sh,vup.sh
+        bump-files: install.sh,vup.sh,VERSION
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
