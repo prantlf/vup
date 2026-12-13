@@ -1,5 +1,11 @@
 # Changes
 
+## [0.2.1](https://github.com/prantlf/vup/compare/v0.2.0...v0.2.1) (2026-12-13)
+
+### Bug Fixes
+
+* Retain GNUmakefile Makefile makev.bat ([c59f104](https://github.com/prantlf/vup/commit/c59f10475f81f61fbe702163b779f37f4d75c8ef))
+
 ## [0.2.0](https://github.com/prantlf/vup/compare/v0.1.2...v0.2.0) (2024-09-30)
 
 ### Features
