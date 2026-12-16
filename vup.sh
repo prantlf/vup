@@ -314,11 +314,18 @@ download_tool_version() {
         fail 'failed deleting' "$PKG_NAME"
     command mv "$INST_DIR/$VER/v" "$INST_DIR/$VER/dist" ||
         fail 'failed moving' "$INST_DIR/$VER/v to $INST_DIR/$VER/dist"
-    readonly RETAIN=(cmd thirdparty vlib v v.mod GNUmakefile Makefile makev.bat)
+    readonly RETAIN=(cmd thirdparty vlib v v.mod GNUmakefile Makefile)
+    readonly RETAIN_OPTIONAL=(makev.bat make.bat)
     local FILE
     for FILE in "${RETAIN[@]}"; do
         command mv "$INST_DIR/$VER/dist/$FILE" "$INST_DIR/$VER/$FILE" ||
             fail 'failed moving' "$INST_DIR/$VER/dist/$FILE to $INST_DIR/$VER/$FILE"
+    done
+    for FILE in "${RETAIN_OPTIONAL[@]}"; do
+        if [[ -f "$INST_DIR/$VER/dist/$FILE" ]]; then
+            command mv "$INST_DIR/$VER/dist/$FILE" "$INST_DIR/$VER/$FILE" ||
+                fail 'failed moving' "$INST_DIR/$VER/dist/$FILE to $INST_DIR/$VER/$FILE"
+        fi
     done
     command rm -r "$INST_DIR/$VER/dist" ||
         fail 'failed deleting' "$INST_DIR/$VER/dist"
