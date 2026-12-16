@@ -1,5 +1,11 @@
 # Changes
 
+## [0.2.2](https://github.com/prantlf/vup/compare/v0.2.1...v0.2.2) (2026-12-16)
+
+### Bug Fixes
+
+* Support both makev.bat and make.bat ([a596cad](https://github.com/prantlf/vup/commit/a596cad1bae402d20921bd235d5aba5deb1bc25f))
+
 ## [0.2.1](https://github.com/prantlf/vup/compare/v0.2.0...v0.2.1) (2026-12-13)
 
 ### Bug Fixes
